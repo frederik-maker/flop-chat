@@ -68,7 +68,7 @@ The first reply takes one to two minutes, because a channel has to open and sett
 ## Limits
 
 - One message is one channel. A conversation is sent as history with each message.
-- One message at a time.
+- One message at a time. An answer can run to 4,000 tokens, and the model's reasoning is kept and shown folded above it.
 - If a message fails after its channel opened, the escrow returns when the channel expires. The error shows the channel ID.
 - Answers come from the open-weight models miners serve on Testnet, today mostly Qwen3-8B and Qwen3-14B.
 

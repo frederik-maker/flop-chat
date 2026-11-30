@@ -777,7 +777,7 @@ function send(){
   var tick=setInterval(function(){r.set(stage,Math.round((Date.now()-started)/1000),awaiting)},1000);
   function end(msg){clearInterval(tick);S.busy=false;c.messages.push(msg);persist();state();refresh();setTimeout(refresh,9000);$('input').focus()}
   var history=c.messages.map(function(x){return {role:x.role,content:x.content}}).filter(function(x){return x.content});
-  api('/api/chat',{messages:history,miner:m.miner,endpoint:m.endpoint,model:m.model,flop:S.amount,maxTokens:700,index:S.index||DEFAULT_INDEX}).then(function(j){
+  api('/api/chat',{messages:history,miner:m.miner,endpoint:m.endpoint,model:m.model,flop:S.amount,maxTokens:4000,index:S.index||DEFAULT_INDEX}).then(function(j){
     (function poll(){
       api('/api/job/'+j.id).then(function(job){
         stage=job.stage==='starting'?'opening':job.stage;awaiting=!!job.awaitingSignature&&S.kind==='browser';

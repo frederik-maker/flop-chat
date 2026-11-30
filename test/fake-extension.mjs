@@ -16,7 +16,9 @@ import { hexToU8a, u8aToHex, u8aWrapBytes } from '@polkadot/util';
 const BASE = process.env.BASE || 'http://127.0.0.1:8788';
 const RPC = process.env.FLOP_RPC || 'wss://testnet.flop.network';
 const FLOP = Number(process.env.FLOP || 0.95);
-const PROMPT = process.env.PROMPT || 'In two sentences, what is a payment channel?';
+const PROMPT = process.env.PROMPT_FILE
+  ? `${process.env.PROMPT || 'Summarize the main changes described in this document.'}\n\n${fs.readFileSync(process.env.PROMPT_FILE, 'utf8').slice(0, Number(process.env.PROMPT_CHARS || 40000))}`
+  : process.env.PROMPT || 'In two sentences, what is a payment channel?';
 
 await cryptoWaitReady();
 const pair = new Keyring({ type: 'sr25519', ss58Format: 42 }).addFromJson(JSON.parse(fs.readFileSync(process.env.KEYSTORE, 'utf8')));

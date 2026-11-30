@@ -35,7 +35,7 @@ const UNIT = 10n ** 18n;
 const flop = (raw) => Number(BigInt(raw) / 10n ** 12n) / 1e6;
 const toRaw = (n) => BigInt(Math.round(Number(n) * 1e6)) * 10n ** 12n;
 const hex = (v) => (v === null || v === undefined ? null : typeof v === 'string' ? v : u8aToHex(v));
-const SYSTEM = process.env.FLOP_CHAT_SYSTEM || 'You are a helpful, direct assistant. Answer the question that was asked, in plain language. /no_think';
+const SYSTEM = process.env.FLOP_CHAT_SYSTEM || 'You are a helpful, thorough assistant. Answer the question that was asked, in plain language, with the detail a careful reader needs.';
 
 let api = null;
 let apiPromise = null;
@@ -204,7 +204,7 @@ async function runMessage(job, body) {
       // A structured chat turn (v2): the miner's backend applies the model's chat template. The plain v1 turn is a raw
       // text completion, which reads like a web page being continued.
       chat: { version: 'flop.chat-turn.v2', model: body.model, messages: [{ role: 'system', content: SYSTEM }, ...messages] },
-      maxTokens: Math.min(Math.max(Number(body.maxTokens) || 500, 16), 2000), maxDurationSeconds: 1200,
+      maxTokens: Math.min(Math.max(Number(body.maxTokens) || 4000, 16), 16000), maxDurationSeconds: 1200,
       maxFlop: toRaw(escrow), via: 'force', indexerUrl: body.index || DEFAULT_INDEX,
       onPrepared: async (intent) => { job.channelId = hex(intent.channelId); step(job, 'waiting-for-miner'); },
       onVerified: async (receipt) => {

@@ -204,7 +204,7 @@ async function runMessage(job, body) {
       // A structured chat turn (v2): the miner's backend applies the model's chat template. The plain v1 turn is a raw
       // text completion, which reads like a web page being continued.
       chat: { version: 'flop.chat-turn.v2', model: body.model, messages: [{ role: 'system', content: SYSTEM }, ...messages] },
-      maxTokens: Math.min(Math.max(Number(body.maxTokens) || 4000, 16), 16000), maxDurationSeconds: 1200,
+      maxTokens: Math.min(Math.max(Number(body.maxTokens) || 1200, 16), 2400), maxDurationSeconds: 1200,
       maxFlop: toRaw(escrow), via: 'force', indexerUrl: body.index || DEFAULT_INDEX,
       onPrepared: async (intent) => { job.channelId = hex(intent.channelId); step(job, 'waiting-for-miner'); },
       onVerified: async (receipt) => {

@@ -260,7 +260,8 @@ const server = http.createServer(async (req, res) => {
       const r = await fetch(idx + '/api/miners', { signal: AbortSignal.timeout(20000) });
       if (!r.ok) return send(res, 502, { error: `the index answered ${r.status}` });
       const j = await r.json();
-      return send(res, 200, { index: idx, readyCount: j.readyCount ?? (j.data || []).length, data: (j.data || []).slice(0, 200).map((m) => ({ miner: m.miner, endpoint: m.endpoint, model: m.model, minEscrowFlop: m.minEscrowFlop ?? null })) });
+      const rows = Array.isArray(j.data) ? j.data : (Array.isArray(j.miners) ? j.miners : []);
+      return send(res, 200, { index: idx, readyCount: j.readyCount ?? j.count ?? rows.length, data: rows.slice(0, 200).map((m) => ({ miner: m.miner, endpoint: m.endpoint, model: m.model, minEscrowFlop: m.minEscrowFlop ?? m.min_escrow_flop ?? null })) });
     }
     if (req.method === 'GET' && u.pathname.startsWith('/api/job/')) {
       const job = jobs.get(u.pathname.slice(9));

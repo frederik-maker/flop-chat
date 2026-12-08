@@ -724,7 +724,7 @@ $('minerChip').onclick=function(){
     if(!S.miners.length){p.appendChild(el('div','poptext',S.indexError?('The miner list did not load: '+S.indexError):'Loading miners…'))}
     else{models.forEach(function(x){var b=el('button','',short(x));b.dataset.m=x;b.onclick=function(){fill(x)};tabs.appendChild(b)});p.appendChild(tabs);p.appendChild(el('h4','','Miner'));p.appendChild(list);fill(cur)}
     p.appendChild(el('h4','','Miner list from'));
-    var f=el('div','field'),inp=el('input');inp.value=S.index||DEFAULT_INDEX;inp.spellcheck=false;inp.title='Any index that serves /api/miners. Press Enter to load it.';
+    var presets=el('div','presets');presets.style.cssText='display:flex;gap:6px;flex-wrap:wrap;padding:4px 6px 2px';[['TensorMesh','https://flop.tensormesh.app'],['GPUPark','https://gpupark.xyz'],['AgentHub','https://flopagent.tech']].forEach(function(pair){var b=el('button','chip',pair[0]);b.type='button';b.style.cssText='font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:'+(pair[1]===(S.index||DEFAULT_INDEX)?'var(--ink)':'transparent')+';color:'+(pair[1]===(S.index||DEFAULT_INDEX)?'var(--bg)':'var(--muted)')+';cursor:pointer';b.onclick=function(){S.index=pair[1];save('index',S.index);closePop();loadMiners()};presets.appendChild(b)});p.appendChild(presets);var f=el('div','field'),inp=el('input');inp.value=S.index||DEFAULT_INDEX;inp.spellcheck=false;inp.title='Any index that serves /api/miners. Press Enter to load it.';
     inp.onkeydown=function(e){if(e.key==='Enter'){S.index=inp.value.trim()||DEFAULT_INDEX;save('index',S.index);closePop();loadMiners()}};f.appendChild(inp);p.appendChild(f);
   });
 };

@@ -28,7 +28,7 @@ const HOME = process.env.FLOP_CHAT_HOME || path.join(os.homedir(), '.flop-chat')
 const WALLET_FILE = process.env.FLOP_CHAT_KEYSTORE || path.join(HOME, 'wallet.json');
 const WALLET_DIR = path.join(HOME, 'wallets');
 const CLAIM_FILE = path.join(HOME, 'claim.json');
-const DEFAULT_INDEX = process.env.FLOP_INDEXER_URL || 'https://flop.tensormesh.app';
+const DEFAULT_INDEX = process.env.FLOP_INDEXER_URL || 'https://flop.tensornet.app';
 const TOKEN = crypto.randomBytes(24).toString('hex');   // the page sends it back on every write; other sites cannot read it
 const UNIT = 10n ** 18n;
 

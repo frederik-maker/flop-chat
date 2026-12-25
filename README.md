@@ -14,7 +14,7 @@ It is an independent, open-source project. It is not made by FLOP Labs. Test FLO
 - **Shows the money.** While a message is in flight you see the four steps: channel opening, miner acknowledging, answer verified, settled. Afterwards each answer carries its receipt: FLOP spent, voucher added, compute served, and the channel on the explorer.
 - **Voucher counter.** The agent voucher your wallet holds is read from the chain and shown at the top. It grows by the escrow of every settled message.
 - **Faucet that keeps the same claim.** The Testnet faucet is throttled and mostly answers "busy". The app retries one claim with the same nonce every 20 seconds, which is what the faucet asks for, until it lands.
-- **Any miner index.** Miners are loaded from an offer index. The default is `https://flop.tensormesh.app`; any index that serves `/api/miners` works.
+- **Any miner index.** Miners are loaded from an offer index. The default is `https://flop.tensornet.app`; any index that serves `/api/miners` works.
 
 ## Run it
 
@@ -48,7 +48,7 @@ The first reply takes one to two minutes, because a channel has to open and sett
 | `FLOP_CHAT_HOME` | `~/.flop-chat` | Where wallets and the pending faucet claim are kept |
 | `FLOP_CHAT_KEYSTORE` | `~/.flop-chat/wallet.json` | An extra keystore file to list |
 | `FLOP_RPC` | `wss://testnet.flop.network` | Chain endpoint |
-| `FLOP_INDEXER_URL` | `https://flop.tensormesh.app` | Default miner index |
+| `FLOP_INDEXER_URL` | `https://flop.tensornet.app` | Default miner index |
 | `FLOP_CHAT_SYSTEM` | a short neutral instruction | System message sent with each turn |
 
 ## How it works
